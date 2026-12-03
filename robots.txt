@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://uyreel.kg/sitemap.xml

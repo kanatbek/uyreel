@@ -2,220 +2,648 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UyReel — Reels для объявления о недвижимости за пару минут</title>
-<meta name="description" content="Пришлите Telegram-боту ссылку или текст объявления — он сам сделает вертикальное видео: облёт со спутника, цена, площадь, что рядом. Первый ролик бесплатно.">
-<meta property="og:title" content="UyReel — Reels для объявления за пару минут">
-<meta property="og:description" content="Ссылка на объявление → готовое вертикальное видео. Первый ролик бесплатно.">
-<meta property="og:image" content="https://uyreel.kg/reel.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UyReel — видео для объявления о недвижимости за 3 минуты</title>
+<meta name="description" content="Отправьте в Telegram ссылку на объявление — получите готовое видео для Instagram, TikTok и WhatsApp. Кыргызстан, Казахстан, Узбекистан, Таджикистан и вся СНГ. Первый ролик бесплатно.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UyReel — видео для объявления за 3 минуты">
+<meta property="og:description" content="Ссылка на объявление → готовое видео со спутником, ценой и вашим телефоном. Первый ролик бесплатно.">
+<meta property="og:image" content="https://uyreel.kg/img/og.jpg">
 <meta property="og:url" content="https://uyreel.kg/">
 <link rel="canonical" href="https://uyreel.kg/">
-<meta name="theme-color" content="#0A1222">
+<meta name="theme-color" content="#2F6BFF">
+<link rel="icon" type="image/svg+xml" href="img/mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A1222; --bg2:#0F1B33; --line:#22335A; --ink:#F3F6FC; --mute:#A9B6D3; --dim:#7786A8;
-  --gold:#F2B544; --gold-ink:#1B1403; --sky:#6FB6FF; --ok:#49D29A;
-  --r:18px; --wrap:1080px;
+  --ink:#101633; --ink2:#2A3157; --mute:#4A5375; --paper:#F3F6FF; --white:#fff; --line:#D8DEF2;
+  --blue:#2F6BFF; --blue-d:#1F4FD6; --violet:#7B3FF2; --sun:#FFC21A; --mint:#17A86A;
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --display:"Unbounded", "Golos Text", system-ui, sans-serif;
+  --text:"Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Onest,"Golos Text",system-ui,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.02em}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font:400 20px/1.55 var(--text); -webkit-font-smoothing:antialiased}
+img,video{display:block; max-width:100%}
+a{color:var(--blue-d)}
+:focus-visible{outline:3px dashed var(--sun); outline-offset:4px; border-radius:10px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+h1,h2,h3{font-family:var(--display); letter-spacing:-.02em; margin:0; line-height:1.08; text-wrap:balance}
+h1{font-size:clamp(36px,4.9vw,62px); font-weight:800}
+h2{font-size:clamp(30px,4.2vw,48px); font-weight:800}
+h3{font-size:22px; font-weight:600; letter-spacing:-.01em; line-height:1.2}
 p{margin:0}
-a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-.logo{font:800 22px/1 Onest,sans-serif;letter-spacing:-.03em;text-decoration:none}
-.logo b{color:var(--gold)}
-.lang{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:7px 13px;font:600 13px/1 "Golos Text",sans-serif;cursor:pointer}
-.lang:hover{color:var(--ink);border-color:var(--dim)}
+.lead{font-size:clamp(20px,2.1vw,24px); color:var(--ink2); max-width:34ch}
+section{padding:72px 0; scroll-margin-top:84px}
+.sec-head{display:flex; flex-direction:column; gap:14px; margin-bottom:44px; max-width:760px}
+.sec-head p{color:var(--mute); font-size:21px}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1fr;gap:26px;padding:10px 0 44px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--sky);font:600 14px/1.2 "Golos Text",sans-serif;margin-bottom:14px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(73,210,154,.18)}
-h1{font-size:clamp(34px,8.4vw,60px);line-height:1.04;font-weight:800}
-h1 span{color:var(--gold)}
-.sub{color:var(--mute);font-size:clamp(17px,2.2vw,20px);margin-top:16px;max-width:34em}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--gold-ink);text-decoration:none;
-  font:700 19px/1 Onest,sans-serif;padding:19px 26px;border-radius:14px;margin-top:24px;box-shadow:0 10px 30px rgba(242,181,68,.28);transition:transform .15s ease,box-shadow .15s ease}
-.cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(242,181,68,.36)}
-.cta:focus-visible,.lang:focus-visible,.snd:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.cta svg{width:22px;height:22px;flex:none}
-.under{color:var(--dim);font-size:14.5px;margin-top:12px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0;padding:0;list-style:none;justify-content:center}
-.facts li{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 13px;font-size:14px;color:var(--mute)}
-.facts b{color:var(--ink);font-weight:600}
+/* ---------- buttons ---------- */
+.tg-btn{display:inline-flex; align-items:center; gap:14px; min-height:68px; padding:0 30px 0 22px; border-radius:999px;
+  background:var(--blue); color:#fff; text-decoration:none; font:600 22px/1 var(--text); border:0; cursor:pointer;
+  box-shadow:0 10px 0 -2px var(--blue-d), 0 18px 40px -16px rgba(47,107,255,.7); transition:transform .12s, box-shadow .12s}
+.tg-btn:hover{transform:translateY(-2px)}
+.tg-btn:active{transform:translateY(4px); box-shadow:0 4px 0 -2px var(--blue-d)}
+.tg-btn svg{width:34px; height:34px; flex:none}
+.tg-btn.sun{background:var(--sun); color:var(--ink); box-shadow:0 10px 0 -2px #D9A100, 0 18px 40px -16px rgba(255,194,26,.8)}
+.tg-btn.small{min-height:52px; font-size:18px; padding:0 20px 0 16px; box-shadow:0 6px 0 -2px var(--blue-d)}
+.tg-btn.small svg{width:26px; height:26px}
 
-.phone{position:relative;justify-self:center;width:min(78vw,330px);aspect-ratio:9/16;border-radius:34px;background:#000;
-  border:8px solid #18233F;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px #2A3B66;overflow:hidden}
-.phone video,.phone img{width:100%;height:100%;object-fit:cover;display:block}
-.snd{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:rgba(10,18,34,.78);color:var(--ink);
-  font:600 13px/1 "Golos Text",sans-serif;padding:9px 12px;cursor:pointer;backdrop-filter:blur(6px)}
-.tag{position:absolute;left:10px;top:10px;border-radius:999px;background:rgba(10,18,34,.78);color:var(--mute);font-size:12px;padding:6px 10px;backdrop-filter:blur(6px)}
+/* ---------- header ---------- */
+header.top{position:sticky; top:0; z-index:20; background:rgba(243,246,255,.9); backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid transparent; transition:border-color .2s}
+header.top.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex; align-items:center; gap:20px; height:80px}
+.logo{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); font:800 26px/1 var(--display); letter-spacing:-.03em}
+.logo img{width:44px; height:44px}
+nav.links{display:flex; gap:26px; margin-left:18px}
+nav.links a{color:var(--ink2); text-decoration:none; font-weight:500; font-size:18px}
+nav.links a:hover{color:var(--blue)}
+.bar .spacer{flex:1}
+.langs{display:flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px}
+.langs button{border:0; background:none; font:600 16px/1 var(--text); color:var(--mute); padding:10px 12px; border-radius:999px; cursor:pointer; min-width:44px}
+.langs button[aria-pressed="true"]{background:var(--ink); color:#fff}
 
-/* sections */
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(26px,5vw,38px);line-height:1.1;font-weight:800}
-.lead{color:var(--mute);margin-top:10px;max-width:40em}
-.steps{display:grid;gap:14px;margin-top:26px;counter-reset:s;padding:0;list-style:none}
-.steps li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 20px 74px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:12px;background:var(--gold);color:var(--gold-ink);
-  font:800 20px/38px Onest,sans-serif;text-align:center}
-.steps h3{font-size:19px;font-weight:700}
-.steps p{color:var(--mute);font-size:15.5px;margin-top:4px}
-.msg{display:block;margin-top:10px;background:#0B1830;border:1px dashed var(--line);border-radius:10px;padding:9px 12px;color:var(--sky);font:500 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+/* ---------- hero ---------- */
+.hero{position:relative; padding:56px 0 40px; overflow:hidden}
+.hero .map{position:absolute; inset:0; z-index:0; opacity:.55; pointer-events:none}
+.hero .grid{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+.hero h1{margin-bottom:24px}
+.hero .lead{margin-bottom:36px}
+.checks{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:30px; padding:0; list-style:none; font-weight:500; font-size:19px; color:var(--ink2)}
+.checks li{display:flex; align-items:center; gap:10px}
+.checks li::before{content:""; width:26px; height:26px; flex:none; border-radius:50%;
+  background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
-.shots figure{margin:0}
-.shots img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block;background:var(--bg2)}
-.shots figcaption{margin-top:9px;font-size:15px;color:var(--mute)}
-.shots b{display:block;color:var(--ink);font:700 16px/1.25 Onest,sans-serif}
+.demo{position:relative; display:flex; justify-content:flex-end; padding-right:6px}
+.demo .lwrap{position:absolute; left:-36px; top:56px; z-index:5}
+.listing{width:240px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:18px 18px 16px;
+  box-shadow:0 20px 40px -24px rgba(16,22,51,.35); transform:rotate(-3deg); font-size:16px; line-height:1.4}
+.listing .tag{display:inline-block; font-size:14px; font-weight:600; color:var(--mute); margin-bottom:10px}
+.listing .ph{height:92px; border-radius:10px; background:linear-gradient(135deg,#cfd6ea,#e7ebf6); margin-bottom:12px; position:relative; overflow:hidden}
+.listing .ph::after{content:""; position:absolute; inset:26px 40px; border:2px solid #b8c1dc; border-radius:4px}
+.listing b{display:block; font-size:17px}
+.listing .price{font-weight:700; font-size:19px; margin:6px 0}
+.listing .meta{color:var(--mute)}
+.arrow{display:none; color:var(--sun)}
+.arrow path{stroke-dasharray:6 7}
+.phone-wrap{position:relative; padding:16px}
+.phone-wrap::before{content:""; position:absolute; inset:0; border:3px dashed var(--sun); border-radius:58px}
+.phone{position:relative; width:300px; aspect-ratio:9/16; border-radius:44px; background:#0c1230; border:11px solid var(--ink);
+  overflow:hidden; box-shadow:0 40px 80px -30px rgba(16,22,51,.55)}
+.phone video,.phone img{width:100%; height:100%; object-fit:cover}
+.phone .notch{position:absolute; top:8px; left:50%; width:84px; height:22px; margin-left:-42px; border-radius:20px; background:var(--ink); z-index:2}
+.sound{position:absolute; right:30px; bottom:30px; z-index:3; border:0; border-radius:999px; background:rgba(16,22,51,.8); color:#fff;
+  font:600 16px/1 var(--text); padding:12px 16px; cursor:pointer}
+.labels{display:flex; justify-content:space-between; gap:12px; margin-top:12px; font-weight:600; font-size:16px; color:var(--mute)}
+.sticker{position:absolute; top:-6px; right:-14px; z-index:4; background:var(--sun); color:var(--ink); font:800 15px/1.1 var(--display);
+  padding:12px 14px; border-radius:16px; transform:rotate(6deg); box-shadow:0 10px 24px -10px rgba(0,0,0,.35); text-align:center; max-width:150px}
 
-.kinds{display:grid;gap:14px;margin-top:26px}
-.kind{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.kind h3{font-size:19px;font-weight:700}
-.kind p{color:var(--mute);font-size:15.5px;margin-top:6px}
-
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font:700 18px/1.3 Onest,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-weight:800}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);margin-top:10px;max-width:44em}
-.faq{margin-top:18px}
-
-.final{text-align:center;padding:56px 0 110px}
-.final .sub{margin-left:auto;margin-right:auto}
-footer{color:var(--dim);font-size:13.5px;padding:0 0 110px;text-align:center}
-
-.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,18,34,.92);
-  border-top:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .25s ease;z-index:5}
-.bar.on{transform:none}
-.bar .cta{margin:0;width:100%;padding:16px 18px;font-size:17px}
-
-@media (min-width:860px){
-  .hero{grid-template-columns:1.15fr .85fr;grid-template-areas:"copy phone" "facts phone";align-items:center;gap:22px 48px;padding:34px 0 70px}
-  .copy{grid-area:copy;align-self:end}.phone{grid-area:phone}.facts{grid-area:facts;align-self:start;justify-content:flex-start}
-  .phone{width:min(34vw,350px)}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .steps li{padding:74px 22px 22px}
-  .shots{grid-template-columns:repeat(4,1fr)}
-  .kinds{grid-template-columns:repeat(3,1fr)}
-  .bar{display:none}
-  .final,footer{padding-bottom:64px}
-  section{padding:68px 0}
+/* one orchestrated entrance: the listing slides in, the dashed path draws, the phone comes up */
+@media (prefers-reduced-motion:no-preference){
+  .js .listing{animation:in-left .7s .15s both cubic-bezier(.2,.8,.2,1)}
+  .js .arrow path{stroke-dashoffset:120; animation:draw 1s .7s both ease-out}
+  .js .phone-wrap{animation:in-up .8s .95s both cubic-bezier(.2,.8,.2,1)}
+  .js .sticker{animation:pop .5s 1.6s both cubic-bezier(.3,1.6,.5,1)}
+  @keyframes in-left{from{opacity:0; transform:translateX(-40px) rotate(-8deg)}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes in-up{from{opacity:0; transform:translateY(40px) scale(.96)}}
+  @keyframes pop{from{opacity:0; transform:scale(.4) rotate(-10deg)}}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta,.bar{transition:none}}
+
+/* ---------- steps ---------- */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; counter-reset:s; list-style:none; padding:0; margin:0}
+.steps li{position:relative; padding-top:76px}
+.steps li::before{counter-increment:s; content:counter(s); position:absolute; top:0; left:0; width:60px; height:60px; border-radius:50%;
+  background:var(--ink); color:#fff; font:800 26px/60px var(--display); text-align:center}
+.steps li:not(:last-child)::after{content:""; position:absolute; top:30px; left:76px; right:-14px; border-top:3px dashed var(--line)}
+.steps h3{margin-bottom:10px; font-size:26px}
+.steps p{color:var(--mute)}
+.chat{margin-top:18px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.35}
+.bubble{max-width:92%; padding:10px 14px; border-radius:16px; background:#fff; border:1px solid var(--line)}
+.bubble.me{align-self:flex-end; background:#DDF3FF; border-color:#bfe3f7}
+.bubble .btns{display:flex; gap:6px; margin-top:8px}
+.bubble .btns span{flex:1; text-align:center; padding:8px; border-radius:10px; color:#fff; font-weight:600; background:var(--mint)}
+.bubble .btns span+span{background:#8a93b3}
+
+/* ---------- what's in the reel ---------- */
+.film{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin:0; padding:0; list-style:none}
+.film figure{margin:0}
+.film img{width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; border-radius:var(--r-md); box-shadow:0 24px 40px -28px rgba(16,22,51,.6)}
+.film figcaption{margin-top:14px; font-weight:600; font-size:19px; line-height:1.3}
+.extras{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:44px}
+.extras div{display:flex; gap:16px; align-items:flex-start; font-size:19px; font-weight:500}
+.extras .ico{font-size:34px; line-height:1}
+
+/* ---------- voice ---------- */
+.voice{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:56px; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center}
+.voice p{color:#C8CEE8; font-size:21px; margin-top:16px; max-width:40ch}
+.vchat{display:flex; flex-direction:column; gap:10px; font-size:17px}
+.vchat .bubble{background:#1E2650; border-color:#2C366A; color:#fff}
+.vchat .bubble.me{background:var(--blue); border-color:var(--blue)}
+.wave{display:flex; align-items:center; gap:10px}
+.wave i{display:flex; align-items:center; gap:3px; height:28px; flex:1; min-width:0; overflow:hidden}
+.wave i b{display:block; width:4px; border-radius:2px; background:currentColor; opacity:.9}
+.play{width:38px; height:38px; border-radius:50%; background:#fff; color:var(--blue); display:grid; place-items:center; flex:none; font-size:15px}
+
+/* ---------- prices ---------- */
+.countries{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 34px; padding:0; list-style:none}
+.countries button{display:flex; align-items:center; gap:8px; min-height:52px; padding:0 18px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; font:500 18px/1 var(--text); color:var(--ink); cursor:pointer}
+.countries button .f{font-size:22px}
+.countries button[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink); outline:3px dashed var(--sun); outline-offset:3px}
+.plans{display:grid; grid-template-columns:1fr 1.1fr; gap:28px; align-items:stretch}
+.menu{background:#fff; border-radius:var(--r-lg); padding:40px; border:1px solid var(--line)}
+.menu .mh{display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:3px double var(--ink); padding-bottom:16px; margin-bottom:18px}
+.menu .mh h3{font-size:28px}
+.menu .mh span{color:var(--mute); font-weight:500}
+.row{display:flex; align-items:baseline; gap:10px; padding:14px 0; font-size:22px}
+.row .n{font-weight:600}
+.row .dots{flex:1; border-bottom:3px dotted #B9C2DE; transform:translateY(-6px)}
+.row .p{font:800 24px/1 var(--display); white-space:nowrap}
+.row.first .p{color:var(--blue)}
+.menu .note{margin-top:20px; color:var(--mute); font-size:18px}
+.meal{display:flex; align-items:center; gap:16px; background:#FFF6D6; border-radius:var(--r-md); padding:16px 18px; margin-bottom:10px; font-weight:600}
+.meal .eq{font:800 22px/1 var(--display)}
+.agency{background:linear-gradient(160deg,var(--blue) 0%,var(--violet) 100%); color:#fff; border-radius:var(--r-lg); padding:40px; display:flex; flex-direction:column}
+.agency h3{font-size:28px}
+.agency .big{font:800 clamp(34px,4vw,46px)/1.05 var(--display); margin:14px 0 6px}
+.agency .per{color:#E2E5FF; font-weight:500}
+.agency ul{list-style:none; padding:0; margin:24px 0 30px; display:flex; flex-direction:column; gap:12px; font-size:19px}
+.agency li{display:flex; gap:12px}
+.agency li::before{content:"✓"; font-weight:800; color:var(--sun)}
+.agency .tg-btn{margin-top:auto; align-self:flex-start}
+.pay{margin-top:26px; color:var(--mute); font-size:18px}
+.outside{display:none; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:20px 24px; margin-bottom:24px}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none; cursor:pointer; padding:24px 52px 24px 0; position:relative; font:600 22px/1.3 var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; position:absolute; right:6px; top:18px; font:600 32px/1 var(--text); color:var(--blue); transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px; color:var(--ink2); max-width:62ch}
+
+.portals{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:32px 36px; border:3px dashed var(--line); border-radius:var(--r-lg)}
+.portals p{color:var(--mute); margin-top:6px}
+
+footer{background:var(--ink); color:#fff; padding:72px 0 120px; margin-top:40px}
+footer h2{margin-bottom:28px; max-width:16ch}
+footer .fine{margin-top:44px; color:#9AA3C7; font-size:17px; display:flex; flex-wrap:wrap; gap:8px 28px}
+footer .fine a{color:#C8CEE8}
+
+/* the big button never leaves a phone screen */
+.mobile-cta{display:none}
+
+@media (max-width:980px){
+  nav.links{display:none}
+  .hero .grid{grid-template-columns:1fr}
+  .demo{margin-top:8px}
+  .steps{grid-template-columns:1fr; gap:36px}
+  .steps li:not(:last-child)::after{display:none}
+  .film{grid-template-columns:repeat(2,1fr)}
+  .extras{grid-template-columns:1fr}
+  .voice{grid-template-columns:1fr; padding:36px 26px}
+  .plans{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:19px}
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .bar{height:68px; gap:10px}
+  .logo{font-size:22px}
+  .logo img{width:38px; height:38px}
+  .bar .tg-btn.small{display:none}
+  .langs button{padding:9px 8px; min-width:38px; font-size:15px}
+  .hero{padding:28px 0 48px}
+  .demo{flex-direction:column; align-items:center; padding:0}
+  .demo .lwrap{position:static; width:100%; max-width:330px}
+  .listing{width:100%; transform:none}
+  .arrow{display:block; margin:-2px 0 -8px 40px; width:70px; height:56px}
+  .phone{width:250px}
+  .sticker{right:-6px}
+  .menu,.agency{padding:28px 22px}
+  .row{font-size:20px}
+  .row .p{font-size:21px}
+  .portals{padding:24px}
+  .hero .tg-btn{width:100%; justify-content:center; font-size:19px; padding:0 18px 0 14px; gap:10px}
+  .tg-btn svg{width:30px; height:30px}
+  .mobile-cta{display:flex; position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:30; justify-content:center}
+  .mobile-cta .tg-btn{width:100%; justify-content:center; min-height:60px; font-size:19px; padding:0 16px 0 12px; gap:10px}
+  .mobile-cta.hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .tg-btn{transition:none} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="#" aria-label="UyReel">Uy<b>Reel</b></a>
-    <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M10.6 23.3l21.9-8.5c1-.4 1.9.2 1.6 1.8l-3.7 17.6c-.3 1.3-1 1.6-2.1 1l-5.8-4.3-2.8 2.7c-.3.3-.6.6-1.2.6l.4-5.9 10.8-9.8c.5-.4-.1-.7-.7-.3L15.6 26.6l-5.7-1.8c-1.2-.4-1.3-1.2.7-1.5z" fill="#2F6BFF"/></symbol>
+</svg>
 
-  <main>
-  <div class="hero">
-    <div class="copy">
-      <div class="eyebrow"><i></i><span data-en="Telegram bot for agents and owners">Telegram-бот для риелторов и собственников</span></div>
-      <h1 data-en="Paste a listing link. <span>Get a ready Reel.</span>">Вставьте ссылку на объявление. <span>Получите готовый Reels.</span></h1>
-      <p class="sub" data-en="The bot makes the vertical video itself: a fly-over of the property on satellite imagery, the price, the area, schools and parks nearby. No editing, no camera crew.">Бот сам собирает вертикальное видео: облёт объекта со спутника, цена, площадь, школы и парки рядом. Без монтажа и без оператора.</p>
-      <a class="cta" href="https://t.me/ReelEstatekgbot" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.900-3.600-2.400 2.300c-.3.300-.5.500-1 .5l.4-5 9.100-8.200c.4-.4-.1-.5-.6-.2L6.200 12.700l-4.800-1.500c-1-.3-1.100-1 .2-1.500L20.500 2.900c.9-.3 1.700.2 1.400 1.400Z"/></svg>
-        <span data-en="Make a reel for free">Сделать ролик бесплатно</span>
-      </a>
-      <p class="under" data-en="The first reel is free. Opens in Telegram, no sign-up form.">Первый ролик — бесплатно. Откроется Telegram, без анкет и регистрации.</p>
-
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#" aria-label="UyReel"><img src="img/mark.svg" alt="" width="44" height="44">UyReel</a>
+    <nav class="links" aria-label="Меню">
+      <a href="#how" data-i="nav_how">Как это работает</a>
+      <a href="#prices" data-i="nav_prices">Цены</a>
+      <a href="#faq" data-i="nav_faq">Вопросы</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="langs" role="group" aria-label="Язык / Language">
+      <button data-lang="ru">RU</button><button data-lang="ky">KG</button><button data-lang="kk">KZ</button><button data-lang="uz">UZ</button><button data-lang="en">EN</button>
     </div>
-    <div class="phone">
-      <video id="reel" src="reel.mp4" poster="reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Пример ролика UyReel: участок 6 соток в Бишкеке"></video>
-      <span class="tag" data-en="Real reel made by the bot">Настоящий ролик из бота</span>
-      <button class="snd" id="snd" type="button" data-en="🔊 Sound">🔊 Звук</button>
-    </div>
-    <ul class="facts">
-      <li><b data-en="A couple of minutes">Пара минут</b> <span data-en="from link to video">от ссылки до видео</span></li>
-      <li><b>9:16</b> <span data-en="for Instagram, TikTok, WhatsApp">для Instagram, TikTok, WhatsApp</span></li>
-      <li><b data-en="Caption + hashtags">Подпись и хэштеги</b> <span data-en="included">в комплекте</span></li>
-    </ul>
+    <a class="tg-btn small bot" href="https://t.me/UyReelBot"><svg aria-hidden="true"><use href="#tg"/></svg><span data-i="open_bot">Открыть бот</span></a>
   </div>
+</header>
 
-  <section id="how">
-    <h2 data-en="Three steps, no skills needed">Три шага. Уметь ничего не нужно</h2>
+<main>
+<section class="hero">
+  <svg class="map" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#B9C9FF" stroke-linecap="round">
+      <path stroke-width="10" d="M-20 180 C 240 160, 420 210, 640 170 S 1010 120, 1240 160"/>
+      <path stroke-width="6" d="M-20 470 C 260 500, 520 430, 760 470 S 1050 540, 1240 500"/>
+      <path stroke-width="8" d="M210 -20 C 230 200, 180 420, 240 720"/>
+      <path stroke-width="5" d="M560 -20 C 540 220, 600 470, 570 720"/>
+      <path stroke-width="7" d="M930 -20 C 900 240, 960 460, 920 720"/>
+      <path stroke-width="3" d="M-20 320 L 1240 340"/>
+      <path stroke-width="3" d="M380 -20 L 410 720"/>
+      <path stroke-width="3" d="M760 -20 L 740 720"/>
+      <path stroke-width="3" d="M-20 610 L 1240 590"/>
+      <path stroke-width="2" d="M1080 -20 L 1100 720"/>
+    </g>
+  </svg>
+  <div class="wrap grid">
+    <div>
+      <h1 data-i="h1">Видео для объявления за 3 минуты</h1>
+      <p class="lead" data-i="lead">Отправьте в Telegram ссылку на объявление — получите готовый ролик для Instagram, TikTok и WhatsApp. С видом со спутника, ценой, тем, что рядом, и вашим телефоном.</p>
+      <a class="tg-btn bot" href="https://t.me/UyReelBot"><svg aria-hidden="true"><use href="#tg"/></svg><span data-i="cta">Сделать видео в Telegram</span></a>
+      <ul class="checks">
+        <li data-i="c1">Первый ролик бесплатно</li>
+        <li data-i="c2">Ничего не нужно устанавливать</li>
+        <li data-i="c3">Работает с телефона</li>
+      </ul>
+    </div>
+    <div>
+      <div class="demo">
+        <div class="lwrap">
+          <div class="listing" aria-hidden="true">
+            <span class="tag" data-i="before">Было: объявление</span>
+            <div class="ph"></div>
+            <b data-i="l_title">Продаю участок 6 соток</b>
+            <div class="meta" data-i="l_place">Ленинский район, Бишкек</div>
+            <div class="price">123 990 $</div>
+            <div class="meta" data-i="l_docs">Красная книга, свет, вода, газ</div>
+          </div>
+        </div>
+        <svg class="arrow" viewBox="0 0 96 70" aria-hidden="true"><path d="M6 6 C 10 40, 40 58, 84 56 M70 44 L86 56 L70 68" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="phone-wrap">
+          <div class="sticker" data-i="sticker">Готово за 3 минуты</div>
+          <div class="phone">
+            <span class="notch"></span>
+            <video id="reel" src="img/reel.mp4" poster="img/reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Пример ролика UyReel"></video>
+          </div>
+          <button class="sound" id="sound" data-i="sound">🔊 Со звуком</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i="how_h">Как это работает</h2></div>
     <ol class="steps">
-      <li><h3 data-en="Open the bot">Откройте бот</h3><p data-en="Tap the button — Telegram opens. Press Start.">Нажмите кнопку — откроется Telegram. Нажмите «Старт».</p></li>
-      <li><h3 data-en="Send the listing">Пришлите объявление</h3><p data-en="A house.kg link, or just the text of your ad and the location.">Ссылку с house.kg — или просто текст объявления и точку на карте.</p><span class="msg">https://house.kg/details/…</span></li>
-      <li><h3 data-en="Get the video">Заберите видео</h3><p data-en="In a couple of minutes the bot sends the reel and a ready caption. Post it.">Через пару минут бот пришлёт ролик и готовую подпись. Публикуйте.</p></li>
+      <li>
+        <h3 data-i="s1_h">Пришлите ссылку</h3>
+        <p data-i="s1_p">Ссылку на объявление с <span class="portals-name">House.kg, Lalafo</span> — или просто текст и геопозицию.</p>
+        <div class="chat" aria-hidden="true"><div class="bubble me">house.kg/details/1234567</div></div>
+      </li>
+      <li>
+        <h3 data-i="s2_h">Проверьте цифры</h3>
+        <p data-i="s2_p">Бот покажет цену, площадь и документы. Всё верно — нажмите «Сделать видео».</p>
+        <div class="chat" aria-hidden="true"><div class="bubble"><b data-i="l_title">Продаю участок 6 соток</b><br>600 м² · 123 990 $<div class="btns"><span data-i="b_make">✅ Сделать видео</span><span data-i="b_fix">✏️ Исправить</span></div></div></div>
+      </li>
+      <li>
+        <h3 data-i="s3_h">Получите видео</h3>
+        <p data-i="s3_p">Через 3–5 минут ролик придёт в чат. Перешлите его клиентам и выложите в Instagram.</p>
+        <div class="chat" aria-hidden="true"><div class="bubble">🎬 <span data-i="b_done">Готово! Ролик ниже.</span></div></div>
+      </li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <section id="inside">
-    <h2 data-en="What the buyer sees in 30 seconds">Что покупатель видит за 30 секунд</h2>
-    <p class="lead" data-en="Frames from the reel above. Everything is taken from your listing and the map — you type nothing.">Кадры из ролика выше. Всё берётся из вашего объявления и с карты — вручную ничего вводить не нужно.</p>
-    <div class="shots">
-      <figure><img src="shot1.jpg" alt="Кадр: заголовок, район и цена поверх спутникового снимка" loading="lazy"><figcaption><b data-en="Price and place">Цена и место</b><span data-en="Title, district and price from the first second.">Заголовок, район и цена — с первой секунды.</span></figcaption></figure>
-      <figure><img src="shot2.jpg" alt="Кадр: участок обведён на спутниковом снимке, площадь крупно" loading="lazy"><figcaption><b data-en="The property itself">Сам объект</b><span data-en="The plot outlined on the map, its area and sides.">Участок обведён на карте, площадь и стороны.</span></figcaption></figure>
-      <figure><img src="shot3.jpg" alt="Кадр: расстояние до школы в метрах и минутах пешком" loading="lazy"><figcaption><b data-en="What is nearby">Что рядом</b><span data-en="School, park, main road — in metres and minutes.">Школа, парк, главная дорога — в метрах и минутах.</span></figcaption></figure>
-      <figure><img src="shot4.jpg" alt="Кадр: карточка с документами, коммуникациями и ценой" loading="lazy"><figcaption><b data-en="Details and contact">Детали и контакт</b><span data-en="Documents, utilities, price — and a QR code.">Документы, коммуникации, цена — и QR-код.</span></figcaption></figure>
+<section id="reel" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i="f_h">Что увидит покупатель</h2></div>
+    <ul class="film">
+      <li><figure><img src="img/shot1.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i="f1">Где объект — с высоты</figcaption></figure></li>
+      <li><figure><img src="img/reel.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i="f2">Границы и размер участка</figcaption></figure></li>
+      <li><figure><img src="img/shot3.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i="f3">Что рядом: школа, магазин, остановка</figcaption></figure></li>
+      <li><figure><img src="img/shot4.jpg" alt="" loading="lazy" width="540" height="960"><figcaption data-i="f4">Цена, документы, коммуникации</figcaption></figure></li>
+    </ul>
+    <div class="extras">
+      <div><span class="ico" aria-hidden="true">📇</span><span data-i="x1">В конце — ваше имя, фото и телефон</span></div>
+      <div><span class="ico" aria-hidden="true">🎙</span><span data-i="x2">Голос рассказывает про объект — можно вашим голосом</span></div>
+      <div><span class="ico" aria-hidden="true">🌐</span><span>Русский · Кыргызча · Қазақша · O‘zbekcha · English</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="kinds">
-    <h2 data-en="Plots, houses and flats">Участки, дома и квартиры</h2>
-    <div class="kinds">
-      <div class="kind"><h3 data-en="Land plot">Участок</h3><p data-en="Outline on the satellite image, area in sotka, a 3D sketch of what could be built, what is nearby.">Контур на спутнике, площадь в сотках, 3D-эскиз «здесь может быть ваш дом», что рядом.</p></div>
-      <div class="kind"><h3 data-en="House">Дом</h3><p data-en="Fly-over of the house, photos from the listing, rooms and area, the neighbourhood.">Облёт дома, фото из объявления, комнаты и площадь, окружение.</p></div>
-      <div class="kind"><h3 data-en="Flat">Квартира</h3><p data-en="The building on the map, your floor marked, the developer's picture of the complex, photos of the rooms.">Дом на карте, ваш этаж, изображение ЖК от застройщика, фото комнат.</p></div>
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="voice">
+      <div>
+        <h2 data-i="v_h">Ролик говорит вашим голосом</h2>
+        <p data-i="v_p">Запишите в боте голосовое на 30–60 секунд — и каждый ролик будет рассказывать об объекте вашим голосом. Или выберите мужской или женский голос диктора.</p>
+      </div>
+      <div class="vchat" aria-hidden="true">
+        <div class="bubble" data-i="v_b1">🎙 Запишите голосовое 30–60 секунд</div>
+        <div class="bubble me wave"><span class="play">▶</span><i id="wave1"></i><span>0:42</span></div>
+        <div class="bubble"><span data-i="v_b2">✅ Ваш голос готов — послушайте</span><div class="wave" style="margin-top:8px"><span class="play">▶</span><i id="wave2"></i></div></div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="faq">
-    <h2 data-en="Short answers">Коротко о главном</h2>
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i="p_h">Цена — как обед</h2>
+      <p data-i="p_sub">Выберите свою страну — цены в вашей валюте.</p>
+    </div>
+    <ul class="countries" id="countries" aria-label="Страна"></ul>
+    <div class="outside" id="outside"><b data-i="out">Для стран вне СНГ — pintoreel.com</b></div>
+    <div class="plans">
+      <div class="menu">
+        <div class="mh"><h3 data-i="menu">Меню</h3><span id="cname">Кыргызстан</span></div>
+        <div class="meal"><span style="font-size:30px" aria-hidden="true">🍲</span><span class="eq" data-i="meal">1 ролик = 1 обед</span></div>
+        <div class="row first"><span class="n" data-i="r1">1 ролик</span><span class="dots"></span><span class="p" id="p1">400 сом</span></div>
+        <div class="row"><span class="n" data-i="r5">5 роликов</span><span class="dots"></span><span class="p" id="p5">2 000 сом</span></div>
+        <div class="row"><span class="n" data-i="r10">10 роликов</span><span class="dots"></span><span class="p" id="p10">4 000 сом</span></div>
+        <p class="note" data-i="note">Один ролик стоит как обед в кафе. Без подписки, купленные ролики не сгорают.</p>
+      </div>
+      <div class="agency">
+        <h3 data-i="ag_h">Агентство</h3>
+        <div class="big" id="pag">44 000 сом</div>
+        <div class="per" data-i="per_month">в месяц</div>
+        <ul>
+          <li data-i="ag1">150 роликов в месяц</li>
+          <li data-i="ag2">До 30 агентов</li>
+          <li data-i="ag3">Логотип агентства в каждом ролике, а имя и телефон — агента</li>
+          <li data-i="ag4">Свой голос у каждого агента</li>
+        </ul>
+        <a class="tg-btn sun bot-agency" href="https://t.me/UyReelBot"><svg aria-hidden="true"><use href="#tg"/></svg><span data-i="ag_cta">Подключить агентство</span></a>
+      </div>
+    </div>
+    <p class="pay" data-i="pay">Оплата: Telegram Stars прямо в боте или переводом на карту. Первый ролик — бесплатно.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i="q_h">Вопросы</h2></div>
     <div class="faq">
-      <details><summary data-en="How much does it cost?">Сколько стоит?</summary><p data-en="The first reel is free. Then, per month: Start — 10 reels, 1,990 som · Agent — 30 reels, 4,900 som · Agency — 100 reels for up to 5 agents, 12,900 som. 6 months −15%, 12 months −25%. Access is opened by our manager, who also sets up your card for the reels: name, phone, photo and style.">Первый ролик бесплатно. Дальше — в месяц: «Старт» — 10 роликов, 1 990 сом · «Агент» — 30 роликов, 4 900 сом · «Агентство» — 100 роликов, до 5 агентов, 12 900 сом. На 6 месяцев −15 %, на 12 месяцев −25 %. Доступ открывает наш менеджер и сам оформляет вашу карточку в роликах: имя, телефон, фото, стиль.</p></details>
-      <details><summary data-en="What do I send?">Что нужно прислать?</summary><p data-en="A house.kg listing link is enough. No link? Send the text of the ad and a map pin of the property.">Достаточно ссылки на объявление с house.kg. Нет ссылки — пришлите текст объявления и точку объекта на карте.</p></details>
-      <details><summary data-en="How exact is the plot outline?">Насколько точны границы участка?</summary><p data-en="By default the outline is drawn from the area in the listing and marked as approximate. For exact lines, mark the corners in the bot or send a photo of the cadastral plan.">По умолчанию контур строится по площади из объявления и помечается как условный. Чтобы линии легли точно — отметьте углы в боте или пришлите фото кадастрового плана.</p></details>
-      <details><summary data-en="Which languages?">На каких языках?</summary><p data-en="Russian and Kyrgyz; English is available too.">Русский и кыргызский; есть и английский.</p></details>
+      <details><summary data-i="q1">Нужен компьютер или Mac?</summary><p data-i="a1">Нет. Всё в Telegram на телефоне.</p></details>
+      <details><summary data-i="q2">С какими сайтами работает?</summary><p data-i="a2"><span class="portals-name">House.kg, Lalafo</span> и другие. Если ссылки нет — пришлите текст объявления и геопозицию.</p></details>
+      <details><summary data-i="q3">Сколько ждать?</summary><p data-i="a3">Обычно 3–5 минут.</p></details>
+      <details><summary data-i="q4">А если ролик не понравится?</summary><p data-i="a4">Исправьте цену или площадь — переделаем 2 раза бесплатно.</p></details>
+      <details><summary data-i="q5">Как оплатить?</summary><p data-i="a5">Telegram Stars прямо в боте — сразу. Или переводом: пришлите фото чека, включим в течение часа.</p></details>
+      <details><summary data-i="q6">Можно свой логотип?</summary><p data-i="a6">Да. В тарифе «Агентство» логотип в каждом ролике, а у агентов — свои имя и телефон.</p></details>
     </div>
-  </section>
+    <div class="portals" style="margin-top:56px">
+      <div><h3 data-i="po_h">Вы — сайт объявлений?</h3><p data-i="po_p">Добавим видео к каждому объявлению на вашем сайте.</p></div>
+      <a class="tg-btn small" href="https://t.me/kanat_asman"><svg aria-hidden="true"><use href="#tg"/></svg><span data-i="po_cta">Написать нам</span></a>
+    </div>
+  </div>
+</section>
+</main>
 
-  <section class="final">
-    <h2 data-en="Try it on your own listing">Проверьте на своём объявлении</h2>
-    <p class="sub" data-en="One link, a couple of minutes, and you will see your property the way a buyer scrolls past it.">Одна ссылка, пара минут — и вы увидите свой объект так, как его увидит покупатель в ленте.</p>
-    <a class="cta" href="https://t.me/ReelEstatekgbot" target="_blank" rel="noopener"><span data-en="Open the bot in Telegram">Открыть бот в Telegram</span></a>
-    <p class="under" data-en="The first reel is free.">Первый ролик — бесплатно.</p>
-  </section>
-  </main>
+<footer>
+  <div class="wrap">
+    <h2 data-i="ft_h">Первый ролик — бесплатно</h2>
+    <a class="tg-btn sun bot" href="https://t.me/UyReelBot"><svg aria-hidden="true"><use href="#tg"/></svg><span data-i="cta">Сделать видео в Telegram</span></a>
+    <div class="fine">
+      <span>UyReel · uyreel.kg</span>
+      <a href="https://t.me/UyReelBot">@UyReelBot</a>
+      <a href="https://t.me/kanat_asman"><span data-i="contact">Связь</span>: @kanat_asman</a>
+      <a href="https://pintoreel.com" data-i="out">Для стран вне СНГ — pintoreel.com</a>
+    </div>
+  </div>
+</footer>
 
-  <footer><span data-en="UyReel · reels for real estate in Kyrgyzstan">UyReel · рилсы для недвижимости Кыргызстана</span></footer>
-</div>
-
-<div class="bar" id="bar"><a class="cta" href="https://t.me/ReelEstatekgbot" target="_blank" rel="noopener"><span data-en="Make a reel for free">Сделать ролик бесплатно</span></a></div>
+<div class="mobile-cta" id="mcta"><a class="tg-btn bot" href="https://t.me/UyReelBot"><svg aria-hidden="true"><use href="#tg"/></svg><span data-i="cta">Сделать видео в Telegram</span></a></div>
 
 <script>
+document.documentElement.classList.add("js");
+// one reel = one cheap-cafe meal in each country (Dec 2026); agency month = 110 meals (44 000 som ~ $500 in Kyrgyzstan)
+const C = {
+  kg:["🇰🇬","Кыргызстан","Кыргызстан","Қырғызстан","Qirg‘iziston","Kyrgyzstan","сом",400,"House.kg, Lalafo"],
+  kz:["🇰🇿","Казахстан","Казакстан","Қазақстан","Qozog‘iston","Kazakhstan","₸",4500,"Krisha.kz, OLX.kz"],
+  uz:["🇺🇿","Узбекистан","Өзбекстан","Өзбекстан","O‘zbekiston","Uzbekistan","so‘m",80000,"OLX.uz, Uybor.uz"],
+  tj:["🇹🇯","Таджикистан","Тажикстан","Тәжікстан","Tojikiston","Tajikistan","сомони",45,"Somon.tj"],
+  tm:["🇹🇲","Туркменистан","Түркмөнстан","Түрікменстан","Turkmaniston","Turkmenistan","манат",110,"Tmcars.info"],
+  ru:["🇷🇺","Россия","Россия","Ресей","Rossiya","Russia","₽",900,"Авито, ЦИАН, Домклик"],
+  by:["🇧🇾","Беларусь","Беларусь","Беларусь","Belarus","Belarus","BYN",28,"Realt.by, Kufar"],
+  ua:["🇺🇦","Украина","Украина","Украина","Ukraina","Ukraine","₴",330,"DOM.RIA, OLX.ua"],
+  md:["🇲🇩","Молдова","Молдова","Молдова","Moldova","Moldova","лей",170,"999.md"],
+  am:["🇦🇲","Армения","Армения","Армения","Armaniston","Armenia","֏",4500,"List.am"],
+  ge:["🇬🇪","Грузия","Грузия","Грузия","Gruziya","Georgia","₾",29,"MyHome.ge, SS.ge"],
+  az:["🇦🇿","Азербайджан","Азербайжан","Әзірбайжан","Ozarbayjon","Azerbaijan","₼",12,"Bina.az"],
+  ee:["🇪🇪","Эстония","Эстония","Эстония","Estoniya","Estonia","€",12,"KV.ee, City24"],
+  lv:["🇱🇻","Латвия","Латвия","Латвия","Latviya","Latvia","€",10,"SS.lv, City24"],
+  lt:["🇱🇹","Литва","Литва","Литва","Litva","Lithuania","€",11,"Aruodas.lt"]
+};
+const LI = {ru:1, ky:2, kk:3, uz:4, en:5};
+const TZ = {"Asia/Bishkek":"kg","Asia/Almaty":"kz","Asia/Qostanay":"kz","Asia/Aqtobe":"kz","Asia/Aqtau":"kz","Asia/Atyrau":"kz","Asia/Oral":"kz","Asia/Qyzylorda":"kz",
+  "Asia/Tashkent":"uz","Asia/Samarkand":"uz","Asia/Dushanbe":"tj","Asia/Ashgabat":"tm","Europe/Minsk":"by","Europe/Kiev":"ua","Europe/Kyiv":"ua",
+  "Europe/Chisinau":"md","Asia/Yerevan":"am","Asia/Tbilisi":"ge","Asia/Baku":"az","Europe/Tallinn":"ee","Europe/Riga":"lv","Europe/Vilnius":"lt"};
+function niceRound(v){ if(v<100) return Math.round(v); const k=Math.pow(10, Math.floor(Math.log10(v))-1); return Math.round(v/k)*k; }
+function money(n){ return n.toLocaleString("ru-RU").replace(/ /g," "); }
+
+const T = {
+ ru:{},
+ ky:{nav_how:"Кантип иштейт",nav_prices:"Баалар",nav_faq:"Суроолор",open_bot:"Ботту ачуу",
+  h1:"Жарыя үчүн видео — 3 мүнөттө",lead:"Telegram'га жарыянын шилтемесин жөнөтүңүз — Instagram, TikTok жана WhatsApp үчүн даяр ролик аласыз. Спутниктен көрүнүш, баасы, жанында эмне бар жана сиздин телефонуңуз менен.",
+  cta:"Telegram'да видео жасоо",c1:"Биринчи ролик акысыз",c2:"Эч нерсе орнотуунун кереги жок",c3:"Телефондон иштейт",before:"Мурун: жарыя",sticker:"3 мүнөттө даяр",sound:"🔊 Үнү менен",
+  how_h:"Кантип иштейт",s1_h:"Шилтеме жөнөтүңүз",s1_p:"{portals} сайтындагы жарыянын шилтемесин — же жөн гана текстти жана геопозицияны.",
+  s2_h:"Сандарды текшериңиз",s2_p:"Бот баасын, аянтын жана документтерин көрсөтөт. Баары туура болсо — «Видео жасоону» басыңыз.",
+  s3_h:"Видеону алыңыз",s3_p:"3–5 мүнөттөн кийин ролик чатка келет. Кардарларга жөнөтүп, Instagram'га жайгаштырыңыз.",
+  b_make:"✅ Видео жасоо",b_fix:"✏️ Оңдоо",b_done:"Даяр! Ролик төмөндө.",
+  f_h:"Сатып алуучу эмнени көрөт",f1:"Объект кайда — бийиктиктен",f2:"Участоктун чеги жана өлчөмү",f3:"Жанында эмне бар: мектеп, дүкөн, аялдама",f4:"Баасы, документтер, коммуникациялар",
+  x1:"Аягында — атыңыз, сүрөтүңүз жана телефонуңуз",x2:"Объект тууралуу үн айтып берет — өз үнүңүз менен да болот",
+  v_h:"Ролик сиздин үнүңүз менен сүйлөйт",v_p:"Ботто 30–60 секунддук үн кабар жазыңыз — ар бир ролик объект тууралуу сиздин үнүңүз менен айтып берет. Же диктордун эркек же аял үнүн тандаңыз.",
+  v_b1:"🎙 30–60 секунддук үн кабар жазыңыз",v_b2:"✅ Үнүңүз даяр — угуп көрүңүз",
+  p_h:"Баасы — бир тамактай",p_sub:"Өлкөңүздү тандаңыз — баалар сиздин валютада.",menu:"Меню",meal:"1 ролик = 1 тамак",r1:"1 ролик",r5:"5 ролик",r10:"10 ролик",
+  note:"Бир ролик кафедеги бир тамактын баасындай. Жазылуусуз, сатып алган роликтер күйбөйт.",ag_h:"Агенттик",per_month:"айына",
+  ag1:"Айына 150 ролик",ag2:"30 агентке чейин",ag3:"Ар бир роликте агенттиктин логотиби, ал эми аты жана телефону — агенттики",ag4:"Ар бир агенттин өз үнү",ag_cta:"Агенттикти кошуу",
+  pay:"Төлөм: ботто Telegram Stars менен же картага которуу менен. Биринчи ролик — акысыз.",
+  q_h:"Суроолор",q1:"Компьютер же Mac керекпи?",a1:"Жок. Баары телефондогу Telegram'да.",q2:"Кайсы сайттар менен иштейт?",a2:"{portals} жана башкалар. Шилтеме жок болсо — жарыянын текстин жана геопозицияны жөнөтүңүз.",
+  q3:"Канча күтүү керек?",a3:"Адатта 3–5 мүнөт.",q4:"Ролик жакпаса эмне болот?",a4:"Баасын же аянтын оңдоңуз — 2 жолу акысыз кайра жасайбыз.",
+  q5:"Кантип төлөйм?",a5:"Ботто Telegram Stars менен — дароо. Же которуу менен: чектин сүрөтүн жөнөтүңүз, бир сааттын ичинде күйгүзөбүз.",
+  q6:"Өз логотибимди коюуга болобу?",a6:"Ооба. «Агенттик» тарифинде логотип ар бир роликте, ал эми агенттердин аты жана телефону — өздөрүнүкү.",
+  po_h:"Сиз жарыялар сайтысызбы?",po_p:"Сайтыңыздагы ар бир жарыяга видео кошобуз.",po_cta:"Бизге жазуу",ft_h:"Биринчи ролик — акысыз",contact:"Байланыш",
+  out:"КМШдан тышкаркы өлкөлөр үчүн — pintoreel.com"},
+ kk:{nav_how:"Қалай жұмыс істейді",nav_prices:"Бағалар",nav_faq:"Сұрақтар",open_bot:"Ботты ашу",
+  h1:"Хабарландыруға видео — 3 минутта",lead:"Telegram-ға хабарландыру сілтемесін жіберіңіз — Instagram, TikTok және WhatsApp үшін дайын ролик аласыз. Спутниктен көрініс, бағасы, жанында не бар және сіздің телефоныңызбен.",
+  cta:"Telegram-да видео жасау",c1:"Алғашқы ролик тегін",c2:"Ештеңе орнатудың қажеті жоқ",c3:"Телефоннан жұмыс істейді",before:"Бұрын: хабарландыру",sticker:"3 минутта дайын",sound:"🔊 Дыбыспен",
+  how_h:"Қалай жұмыс істейді",s1_h:"Сілтеме жіберіңіз",s1_p:"{portals} сайтындағы хабарландыру сілтемесін — немесе жай ғана мәтін мен геолокацияны.",
+  s2_h:"Сандарды тексеріңіз",s2_p:"Бот бағасын, ауданын және құжаттарын көрсетеді. Бәрі дұрыс болса — «Видео жасау» батырмасын басыңыз.",
+  s3_h:"Видеоны алыңыз",s3_p:"3–5 минуттан кейін ролик чатқа келеді. Клиенттерге жіберіп, Instagram-ға салыңыз.",
+  b_make:"✅ Видео жасау",b_fix:"✏️ Түзету",b_done:"Дайын! Ролик төменде.",
+  f_h:"Сатып алушы не көреді",f1:"Нысан қайда — биіктен",f2:"Учаскенің шекарасы мен өлшемі",f3:"Жанында не бар: мектеп, дүкен, аялдама",f4:"Бағасы, құжаттар, коммуникациялар",
+  x1:"Соңында — атыңыз, суретіңіз және телефоныңыз",x2:"Нысан туралы дауыс айтып береді — өз дауысыңызбен де болады",
+  v_h:"Ролик сіздің дауысыңызбен сөйлейді",v_p:"Ботта 30–60 секундтық дауыстық хабар жазыңыз — әр ролик нысан туралы сіздің дауысыңызбен айтып береді. Немесе диктордың ер не әйел дауысын таңдаңыз.",
+  v_b1:"🎙 30–60 секундтық дауыстық хабар жазыңыз",v_b2:"✅ Дауысыңыз дайын — тыңдап көріңіз",
+  p_h:"Бағасы — бір түскі ас сияқты",p_sub:"Еліңізді таңдаңыз — бағалар сіздің валютаңызда.",menu:"Мәзір",meal:"1 ролик = 1 түскі ас",r1:"1 ролик",r5:"5 ролик",r10:"10 ролик",
+  note:"Бір ролик кафедегі бір түскі ас бағасындай. Жазылымсыз, сатып алған роликтер күйіп кетпейді.",ag_h:"Агенттік",per_month:"айына",
+  ag1:"Айына 150 ролик",ag2:"30 агентке дейін",ag3:"Әр роликте агенттіктің логотипі, ал аты мен телефоны — агенттің өзінікі",ag4:"Әр агенттің өз дауысы",ag_cta:"Агенттікті қосу",
+  pay:"Төлем: ботта Telegram Stars арқылы немесе картаға аудару арқылы. Алғашқы ролик — тегін.",
+  q_h:"Сұрақтар",q1:"Компьютер немесе Mac керек пе?",a1:"Жоқ. Бәрі телефондағы Telegram-да.",q2:"Қандай сайттармен жұмыс істейді?",a2:"{portals} және басқалар. Сілтеме болмаса — хабарландыру мәтіні мен геолокацияны жіберіңіз.",
+  q3:"Қанша күту керек?",a3:"Әдетте 3–5 минут.",q4:"Ролик ұнамаса ше?",a4:"Бағасын немесе ауданын түзетіңіз — 2 рет тегін қайта жасаймыз.",
+  q5:"Қалай төлеймін?",a5:"Ботта Telegram Stars арқылы — бірден. Немесе аудару арқылы: чектің суретін жіберіңіз, бір сағат ішінде қосамыз.",
+  q6:"Өз логотипімді қоюға бола ма?",a6:"Иә. «Агенттік» тарифінде логотип әр роликте, ал агенттердің аты мен телефоны — өздерінікі.",
+  po_h:"Сіз хабарландыру сайтысыз ба?",po_p:"Сайтыңыздағы әр хабарландыруға видео қосамыз.",po_cta:"Бізге жазу",ft_h:"Алғашқы ролик — тегін",contact:"Байланыс",
+  out:"ТМД-дан тыс елдер үшін — pintoreel.com"},
+ uz:{nav_how:"Qanday ishlaydi",nav_prices:"Narxlar",nav_faq:"Savollar",open_bot:"Botni ochish",
+  h1:"E’lon uchun video — 3 daqiqada",lead:"Telegram’ga e’lon havolasini yuboring — Instagram, TikTok va WhatsApp uchun tayyor rolik oling. Sun’iy yo‘ldoshdan ko‘rinish, narx, yaqin atrofdagi joylar va telefon raqamingiz bilan.",
+  cta:"Telegram’da video yaratish",c1:"Birinchi rolik bepul",c2:"Hech narsa o‘rnatish shart emas",c3:"Telefondan ishlaydi",before:"Avval: e’lon",sticker:"3 daqiqada tayyor",sound:"🔊 Ovoz bilan",
+  how_h:"Qanday ishlaydi",s1_h:"Havola yuboring",s1_p:"{portals} saytidagi e’lon havolasini — yoki shunchaki matn va geolokatsiyani.",
+  s2_h:"Raqamlarni tekshiring",s2_p:"Bot narx, maydon va hujjatlarni ko‘rsatadi. Hammasi to‘g‘ri bo‘lsa — «Video yaratish» tugmasini bosing.",
+  s3_h:"Videoni oling",s3_p:"3–5 daqiqadan so‘ng rolik chatga keladi. Mijozlarga yuboring va Instagram’ga joylang.",
+  b_make:"✅ Video yaratish",b_fix:"✏️ Tuzatish",b_done:"Tayyor! Rolik pastda.",
+  f_h:"Xaridor nimani ko‘radi",f1:"Obyekt qayerda — yuqoridan",f2:"Uchastka chegaralari va o‘lchami",f3:"Yaqin atrofda: maktab, do‘kon, bekat",f4:"Narx, hujjatlar, kommunikatsiyalar",
+  x1:"Oxirida — ismingiz, rasmingiz va telefoningiz",x2:"Ovoz obyekt haqida gapirib beradi — o‘z ovozingiz bilan ham bo‘ladi",
+  v_h:"Rolik sizning ovozingiz bilan gapiradi",v_p:"Botda 30–60 soniyalik ovozli xabar yozing — har bir rolik obyekt haqida sizning ovozingiz bilan gapirib beradi. Yoki diktorning erkak yoki ayol ovozini tanlang.",
+  v_b1:"🎙 30–60 soniyalik ovozli xabar yozing",v_b2:"✅ Ovozingiz tayyor — eshitib ko‘ring",
+  p_h:"Narxi — bir tushlikdek",p_sub:"Mamlakatingizni tanlang — narxlar o‘z valyutangizda.",menu:"Menyu",meal:"1 rolik = 1 tushlik",r1:"1 ta rolik",r5:"5 ta rolik",r10:"10 ta rolik",
+  note:"Bitta rolik kafedagi bitta tushlik narxida. Obunasiz, sotib olingan roliklar yonib ketmaydi.",ag_h:"Agentlik",per_month:"oyiga",
+  ag1:"Oyiga 150 ta rolik",ag2:"30 tagacha agent",ag3:"Har bir rolikda agentlik logotipi, ism va telefon esa — agentning o‘ziniki",ag4:"Har bir agentning o‘z ovozi",ag_cta:"Agentlikni ulash",
+  pay:"To‘lov: botda Telegram Stars orqali yoki kartaga o‘tkazma orqali. Birinchi rolik — bepul.",
+  q_h:"Savollar",q1:"Kompyuter yoki Mac kerakmi?",a1:"Yo‘q. Hammasi telefoningizdagi Telegram’da.",q2:"Qaysi saytlar bilan ishlaydi?",a2:"{portals} va boshqalar. Havola bo‘lmasa — e’lon matni va geolokatsiyani yuboring.",
+  q3:"Qancha kutish kerak?",a3:"Odatda 3–5 daqiqa.",q4:"Rolik yoqmasa-chi?",a4:"Narx yoki maydonni tuzating — 2 marta bepul qayta tayyorlaymiz.",
+  q5:"Qanday to‘layman?",a5:"Botda Telegram Stars orqali — darhol. Yoki o‘tkazma orqali: chek rasmini yuboring, bir soat ichida yoqamiz.",
+  q6:"O‘z logotipimni qo‘ysa bo‘ladimi?",a6:"Ha. «Agentlik» tarifida logotip har bir rolikda, agentlarning ismi va telefoni esa — o‘zlariniki.",
+  po_h:"Siz e’lonlar saytimisiz?",po_p:"Saytingizdagi har bir e’longa video qo‘shamiz.",po_cta:"Bizga yozing",ft_h:"Birinchi rolik — bepul",contact:"Aloqa",
+  out:"MDHdan tashqari mamlakatlar uchun — pintoreel.com"},
+ en:{nav_how:"How it works",nav_prices:"Prices",nav_faq:"Questions",open_bot:"Open the bot",
+  h1:"A video for your listing in 3 minutes",lead:"Send a listing link in Telegram and get a ready video for Instagram, TikTok and WhatsApp — with the satellite view, the price, what’s nearby and your phone number.",
+  cta:"Make a video in Telegram",c1:"First reel free",c2:"Nothing to install",c3:"Works from your phone",before:"Before: a listing",sticker:"Ready in 3 minutes",sound:"🔊 With sound",
+  l_title:"Plot for sale, 600 m²",l_place:"Leninsky district, Bishkek",l_docs:"Title deed, power, water, gas",
+  how_h:"How it works",s1_h:"Send a link",s1_p:"A link to your listing on {portals} — or just the text and a location.",
+  s2_h:"Check the numbers",s2_p:"The bot shows the price, size and documents. All correct? Tap “Make the video”.",
+  s3_h:"Get the video",s3_p:"In 3–5 minutes the reel arrives in the chat. Send it to clients and post it on Instagram.",
+  b_make:"✅ Make the video",b_fix:"✏️ Fix",b_done:"Done! Your reel is below.",
+  f_h:"What buyers see",f1:"Where it is — from above",f2:"The plot’s outline and size",f3:"What’s nearby: school, shop, bus stop",f4:"Price, documents, utilities",
+  x1:"At the end — your name, photo and phone",x2:"A voice tells the story — even your own voice",
+  v_h:"The reel speaks in your voice",v_p:"Record a 30–60 second voice message in the bot and every reel will tell the story in your voice. Or pick a male or female narrator.",
+  v_b1:"🎙 Record a 30–60 second voice message",v_b2:"✅ Your voice is ready — have a listen",
+  p_h:"The price of a lunch",p_sub:"Pick your country — prices in your currency.",menu:"Menu",meal:"1 reel = 1 lunch",r1:"1 reel",r5:"5 reels",r10:"10 reels",
+  note:"One reel costs what lunch costs in a café. No subscription — reels you buy never expire.",ag_h:"Agency",per_month:"a month",
+  ag1:"150 reels a month",ag2:"Up to 30 agents",ag3:"The agency logo in every reel, with each agent’s own name and phone",ag4:"Each agent’s own voice",ag_cta:"Connect your agency",
+  pay:"Pay with Telegram Stars in the bot, or by card transfer. Your first reel is free.",
+  q_h:"Questions",q1:"Do I need a computer or a Mac?",a1:"No. It all happens in Telegram on your phone.",q2:"Which sites does it work with?",a2:"{portals} and others. No link? Send the listing text and a location.",
+  q3:"How long does it take?",a3:"Usually 3–5 minutes.",q4:"What if I don’t like the reel?",a4:"Fix the price or size — we’ll redo it twice for free.",
+  q5:"How do I pay?",a5:"With Telegram Stars in the bot — instantly. Or by transfer: send a photo of the receipt and we switch it on within an hour.",
+  q6:"Can I add my logo?",a6:"Yes. On the Agency plan your logo is in every reel, with each agent’s own name and phone.",
+  po_h:"Run a listings site?",po_p:"We’ll add a video to every listing on your site.",po_cta:"Message us",ft_h:"Your first reel is free",contact:"Contact",
+  out:"Outside the CIS — pintoreel.com"}
+};
+// Russian is what the page is written in: read it once from the page so every language can fall back to it
+document.querySelectorAll("[data-i]").forEach(el => { const k = el.dataset.i; if (!(k in T.ru)) T.ru[k] = el.innerHTML; });
+T.ru.s1_p = "Ссылку на объявление с {portals} — или просто текст и геопозицию.";
+T.ru.a2 = "{portals} и другие. Если ссылки нет — пришлите текст объявления и геопозицию.";
+T.ru.per_month = "в месяц";
+
+let lang = "ru", cc = "kg";
+function store(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+
+function render(){
+  document.documentElement.lang = lang === "ky" ? "ky" : lang;
+  const tr = T[lang] || {};
+  const portals = cc === "xx" ? "" : C[cc][8];
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const k = el.dataset.i;
+    let s = (tr[k] != null ? tr[k] : T.ru[k]);
+    if (s == null) return;
+    s = s.replace("{portals}", '<span class="portals-name">' + portals + '</span>');
+    el.innerHTML = s;
+  });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  // prices
+  const out = cc === "xx";
+  document.getElementById("outside").style.display = out ? "block" : "none";
+  document.querySelector(".plans").style.display = out ? "none" : "";
+  if (!out){
+    const c = C[cc], p = c[7], cur = c[6];
+    document.getElementById("cname").textContent = c[0] + " " + c[LI[lang]];
+    document.getElementById("p1").textContent = money(p) + " " + cur;
+    document.getElementById("p5").textContent = money(p*5) + " " + cur;
+    document.getElementById("p10").textContent = money(p*10) + " " + cur;
+    document.getElementById("pag").textContent = money(niceRound(p*110)) + " " + cur;
+  }
+  document.querySelectorAll("#countries button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.cc === cc));
+    b.querySelector(".nm").textContent = C[b.dataset.cc][LI[lang]];
+  });
+  // the bot learns where the visitor came from (start=site_kg): the first price they see there is the same
+  document.querySelectorAll("a.bot").forEach(a => a.href = "https://t.me/UyReelBot?start=site_" + (out ? "xx" : cc));
+  document.querySelectorAll("a.bot-agency").forEach(a => a.href = "https://t.me/UyReelBot?start=site_agency_" + (out ? "xx" : cc));
+  const r = document.getElementById("reel"); if (r) r.setAttribute("aria-label", (tr.cta || "UyReel"));
+}
+
+// countries list
+const ul = document.getElementById("countries");
+Object.keys(C).forEach(k => {
+  const li = document.createElement("li");
+  li.innerHTML = '<button type="button" data-cc="' + k + '"><span class="f" aria-hidden="true">' + C[k][0] + '</span><span class="nm"></span></button>';
+  ul.appendChild(li);
+});
+ul.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cc = b.dataset.cc; store("uy_cc", cc); render(); });
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; store("uy_lang", lang); render(); }));
+
+// first visit: the language and the country from the phone or computer itself
 (function(){
-  var v=document.getElementById('reel'),s=document.getElementById('snd'),b=document.getElementById('bar'),l=document.getElementById('lang');
-  var nodes=[].slice.call(document.querySelectorAll('[data-en]'));
-  nodes.forEach(function(n){n.setAttribute('data-ru',n.innerHTML)});
-  var lang='ru';
-  try{lang=(new URLSearchParams(location.search).get('lang'))||localStorage.getItem('uyreel-lang')||'ru'}catch(e){}
-  function label(){s.textContent=(v.muted?'🔊 ':'🔇 ')+(lang==='en'?(v.muted?'Sound':'Mute'):(v.muted?'Звук':'Без звука'))}
-  function set(x){lang=x==='en'?'en':'ru';document.documentElement.lang=lang;
-    nodes.forEach(function(n){if(n!==s)n.innerHTML=n.getAttribute(lang==='en'?'data-en':'data-ru')});
-    l.textContent=lang==='en'?'RU':'EN';label();try{localStorage.setItem('uyreel-lang',lang)}catch(e){}}
-  l.addEventListener('click',function(){set(lang==='en'?'ru':'en')});
-  s.addEventListener('click',function(){v.muted=!v.muted;if(v.paused)v.play();label()});
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
-  var hero=document.querySelector('.hero .cta'),fin=document.querySelector('.final .cta');
-  if('IntersectionObserver' in window){var seen={h:true,f:false};
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===hero?'h':'f']=e.isIntersecting});b.classList.toggle('on',!seen.h&&!seen.f)});
-    io.observe(hero);io.observe(fin)}
-  set(lang);
+  const nl = (navigator.language || "ru").slice(0,2).toLowerCase();
+  lang = load("uy_lang") || ({ky:"ky", kk:"kk", uz:"uz", en:"en"}[nl] || "ru");
+  let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+  const guess = TZ[tz] || (/^Europe\/(Moscow|Samara|Volgograd|Kaliningrad|Kirov|Astrakhan|Saratov|Ulyanovsk|Simferopol)|^Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr)$/.test(tz) ? "ru" : "");
+  cc = load("uy_cc") || guess || (/^(America|Australia|Pacific)\//.test(tz) || /^(Europe\/(London|Paris|Berlin|Madrid|Rome|Amsterdam|Dublin|Lisbon|Brussels|Vienna|Zurich|Stockholm|Oslo|Copenhagen|Helsinki|Warsaw|Prague|Athens|Istanbul))$|^Asia\/(Dubai|Riyadh|Qatar|Kuwait|Bahrain|Muscat|Singapore|Hong_Kong|Tokyo|Seoul|Shanghai|Kolkata)$/.test(tz) ? "xx" : "kg");
+  render();
 })();
+
+// sound on / off for the sample reel
+const v = document.getElementById("reel"), sb = document.getElementById("sound");
+sb.addEventListener("click", () => {
+  v.muted = !v.muted;
+  if (!v.muted){ v.currentTime = 0; v.play(); }
+  sb.textContent = v.muted ? (T[lang].sound || T.ru.sound) : "🔇";
+});
+
+// waveforms for the voice chat
+[["wave1",28],["wave2",22]].forEach(([id,n]) => {
+  const el = document.getElementById(id); if (!el) return;
+  let h = ""; for (let i=0;i<n;i++){ const a = 6 + Math.round(20*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))); h += '<b style="height:'+a+'px"></b>'; }
+  el.innerHTML = h;
+});
+
+// header line once the page moves; the floating phone button hides over the footer's own button
+const hdr = document.getElementById("top"), mcta = document.getElementById("mcta"), ft = document.querySelector("footer");
+addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 8), {passive:true});
+if ("IntersectionObserver" in window){
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target, e.isIntersecting));
+    mcta.classList.toggle("hide", [...seen.values()].some(Boolean));
+  }, {threshold:.1});
+  io.observe(ft); io.observe(document.querySelector(".hero .tg-btn"));
+}
 </script>
 </body>
 </html>
